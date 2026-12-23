@@ -1,3 +1,4 @@
+# %% imports/initial data read
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -8,4 +9,18 @@ from tensorflow.keras import layers
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 import tensorflow_hub as hub
+from pathlib import Path
+
+
+
+DATA_DIR = Path(__file__).parent
+df = pd.read_csv(DATA_DIR / "spam.csv", encoding = "latin-1")
+print(df.head())
+
+# %% cleaning data
+df = df.drop(['Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4'], axis = 1)
+df = df.rename(columns = {'v1': 'label', 'v2': 'Text'})
+df['label_enc'] = df['label'].map({'ham' : 0, 'spam': 1})
+df.head()
+# %%
 
