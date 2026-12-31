@@ -37,7 +37,7 @@ y_test_np = y_test.to_numpy()
 # %%
 
 avg_words_len = round(sum([len(i.split()) for i in df['Text']]) / len(df['Text']))
-total_words_length = len(set("".join(df['Text']).split()))
+total_words_length = len(set(" ".join(df['Text']).split()))
 
 print(f"Data Loaded. Training samples: {len(X_train_np)}")
 print(f"Average words per message: {avg_words_len}")
