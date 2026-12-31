@@ -42,3 +42,18 @@ total_words_length = len(set(" ".join(df['Text']).split()))
 print(f"Data Loaded. Training samples: {len(X_train_np)}")
 print(f"Average words per message: {avg_words_len}")
 print(f"Approximate vocabulary size: {total_words_length}")
+# %%
+
+def compile_and_fit(model, epochs = 5):
+    model.complie(
+        optimizer = 'adam',
+        loss = 'binary_corssentropy',
+        metrics = ['accuracy']
+    )
+    history = model.fit(
+        X_train_np,
+        y_train_np,
+        epochs = epochs,
+        validation_data = (X_test_np, y_test_np)
+    )
+    return history
