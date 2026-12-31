@@ -23,4 +23,14 @@ df = df.rename(columns = {'v1': 'label', 'v2': 'Text'})
 df['label_enc'] = df['label'].map({'ham' : 0, 'spam': 1})
 df.head()
 # %%
+X_train, X_test, y_train, y_test = train_test_split(
+    df['Text'],
+    df['label_enc'],
+    test_size = 0.2,
+    random_state = 42
+)
 
+X_train_np = X_train.to_numpy()
+X_test_np = X_test.to_numpy()
+y_train_np = y_train.to_numpy()
+y_test_np = y_test.to_numpy()
