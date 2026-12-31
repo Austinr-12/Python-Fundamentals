@@ -21,7 +21,7 @@ print(df.head())
 df = df.drop(['Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4'], axis = 1)
 df = df.rename(columns = {'v1': 'label', 'v2': 'Text'})
 df['label_enc'] = df['label'].map({'ham' : 0, 'spam': 1})
-df.head()
+print(df.head())
 # %%
 X_train, X_test, y_train, y_test = train_test_split(
     df['Text'],
@@ -39,6 +39,6 @@ y_test_np = y_test.to_numpy()
 avg_words_len = round(sum([len(i.split()) for i in df['Text']]) / len(df['Text']))
 total_words_length = len(set("".join(df['Text']).split()))
 
-print(f"Data Loaded. Training samples:{len(X_train_np)}")
+print(f"Data Loaded. Training samples: {len(X_train_np)}")
 print(f"Average words per message: {avg_words_len}")
 print(f"Approximate vocabulary size: {total_words_length}")
