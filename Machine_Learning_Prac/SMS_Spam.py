@@ -34,3 +34,7 @@ X_train_np = X_train.to_numpy()
 X_test_np = X_test.to_numpy()
 y_train_np = y_train.to_numpy()
 y_test_np = y_test.to_numpy()
+# %%
+
+avg_words_len = round(sum([len(i.split()) for i in df['Text']]) / len(df['Text']))
+total_words_length = len(set("".join(df['Text']).split()))
